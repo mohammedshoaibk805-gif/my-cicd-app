@@ -1,8 +1,38 @@
 <!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><title>My App</title></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoaib Shop</title>
+<style>
+  body { margin:0; font-family:'Segoe UI',Arial,sans-serif; background:#f3f7f5; color:#14332b; }
+  header { background:#0f5c4a; color:#fff; padding:16px 6%; display:flex; justify-content:space-between; font-size:20px; }
+  .hero { padding:56px 6%; background:#ffd65a; }
+  .hero h1 { font-size:40px; margin:0 0 8px; }
+  .hero a { display:inline-block; margin-top:12px; background:#14332b; color:#fff; padding:12px 24px; border-radius:6px; text-decoration:none; }
+  .products { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; padding:32px 6%; }
+  .item { background:#fff; border:1px solid #d5e4de; border-radius:10px; padding:20px; text-align:center; }
+  .icon { font-size:72px; }
+  .price { font-size:20px; font-weight:bold; }
+  footer { text-align:center; padding:24px; background:#14332b; color:#fff; }
+</style>
+</head>
 <body>
-  <h1>Hello from Shoaib - Version 3</h1>
-  <p>Welcome to my website!</p>
+  <header><strong>🛍️ Shoaib Shop</strong><span>Demo store</span></header>
+
+  <section class="hero">
+    <h1>Everyday things, fair prices</h1>
+    <p>Hello from Shoaib - Version 4</p>
+    <a href="#products">See products</a>
+  </section>
+
+  <section class="products" id="products">
+    <div class="item"><div class="icon">🎧</div><h3>Headphones</h3><p class="price">₹999</p></div>
+    <div class="item"><div class="icon">⌚</div><h3>Smart watch</h3><p class="price">₹1,499</p></div>
+    <div class="item"><div class="icon">👟</div><h3>Running shoes</h3><p class="price">₹1,199</p></div>
+    <div class="item"><div class="icon">🎒</div><h3>Backpack</h3><p class="price">₹799</p></div>
+  </section>
+
+  <footer>Demo project built with AWS CodePipeline. No real orders.</footer>
 </body>
 </html>
