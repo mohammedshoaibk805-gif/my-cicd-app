@@ -3,19 +3,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shoaib Shop</title>
 <style>
-body{margin:0;min-height:100vh;font-family:Arial;text-align:center;color:white;background:linear-gradient(135deg,#1e1b4b,#6d28d9,#db2777)}
-h1{font-size:44px}
-div{display:inline-block;width:200px;margin:12px;padding:20px;border-radius:16px;background:white;color:#222;font-size:20px}
-button{padding:10px 20px;border:0;border-radius:8px;background:#f59e0b;font-weight:bold;cursor:pointer}
+body{margin:0;font-family:Arial;background:#f4f6fb;color:#14213d;text-align:center}
+nav{display:flex;justify-content:space-between;padding:18px 6%;background:#14213d;color:white;font-size:22px}
+header{padding:90px 20px;color:white;background:linear-gradient(120deg,#14213d,#3a57a7,#e76f51)}
+header h1{font-size:46px;margin:0}
+button,a.btn{padding:12px 24px;border:0;border-radius:30px;background:#fca311;color:#14213d;font-weight:bold;cursor:pointer;text-decoration:none}
+main{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;padding:24px}
+.card{width:240px;background:white;border-radius:16px;overflow:hidden;box-shadow:0 6px 18px #0002;padding-bottom:20px}
+.pic{font-size:80px;padding:30px;background:#dbe4ff}
 </style>
-<h1>🛍️ Shoaib Shop</h1>
-<h2>🛒 Cart: <span id="c">0</span></h2>
-<div>⌚<p>Watch ₹1,499</p><button onclick="add()">Add to Cart</button></div>
-<div>🎧<p>Headphones ₹999</p><button onclick="add()">Add to Cart</button></div>
-<div>👟<p>Shoes ₹1,199</p><button onclick="add()">Add to Cart</button></div>
-<div>🎒<p>Bag ₹799</p><button onclick="add()">Add to Cart</button></div>
-<p><button onclick="alert('Demo only. No real order placed.')">Place Order</button></p>
+
+<nav><b>⚡ Shoaib Shop</b><span>🛒 Cart (<span id="c">0</span>)</span></nav>
+<header>
+  <h1>Smart Style. Fair Price.</h1>
+  <p>Watches, gadgets and shoes for every day.</p>
+  <a class="btn" href="#menu">Shop Now</a>
+</header>
+
+<h2 id="menu">Our Best Items</h2>
+<button onclick="show('all')">All</button>
+<button onclick="show('gadget')">Gadgets</button>
+<button onclick="show('fashion')">Fashion</button>
+
+<main>
+  <div class="card gadget"><div class="pic">⌚</div><h3>Smart Watch</h3><p>₹1,499</p><button onclick="add()">Add to Cart</button></div>
+  <div class="card gadget"><div class="pic">🎧</div><h3>Headphones</h3><p>₹999</p><button onclick="add()">Add to Cart</button></div>
+  <div class="card fashion"><div class="pic">👟</div><h3>Running Shoes</h3><p>₹1,199</p><button onclick="add()">Add to Cart</button></div>
+  <div class="card fashion"><div class="pic">🕶️</div><h3>Sunglasses</h3><p>₹499</p><button onclick="add()">Add to Cart</button></div>
+</main>
+<p>Demo store only. No real orders.</p>
+
 <script>
 let n=0;
-function add(){ n++; document.getElementById('c').textContent=n; }
+function add(){ document.getElementById('c').textContent=++n; }
+function show(type){
+  document.querySelectorAll('.card').forEach(card=>{
+    card.style.display = type=='all' || card.classList.contains(type) ? '' : 'none';
+  });
+}
 </script>
