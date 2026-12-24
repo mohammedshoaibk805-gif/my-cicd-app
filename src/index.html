@@ -2,10 +2,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shoaib Shop</title>
-<body style="font-family:Arial; text-align:center; background:#fff3c4; font-size:24px">
+<style>
+body{margin:0;min-height:100vh;font-family:Arial;text-align:center;color:white;background:linear-gradient(135deg,#1e1b4b,#6d28d9,#db2777)}
+h1{font-size:44px}
+div{display:inline-block;width:200px;margin:12px;padding:20px;border-radius:16px;background:white;color:#222;font-size:20px}
+button{padding:10px 20px;border:0;border-radius:8px;background:#f59e0b;font-weight:bold;cursor:pointer}
+</style>
 <h1>🛍️ Shoaib Shop</h1>
-<p>⌚ Watch - ₹1,499</p>
-<p>🎧 Headphones - ₹999</p>
-<p>👟 Shoes - ₹1,199</p>
-<p>🎒 Bag - ₹799</p>
-<p>Demo store only</p>
+<h2>🛒 Cart: <span id="c">0</span></h2>
+<div>⌚<p>Watch ₹1,499</p><button onclick="add()">Add to Cart</button></div>
+<div>🎧<p>Headphones ₹999</p><button onclick="add()">Add to Cart</button></div>
+<div>👟<p>Shoes ₹1,199</p><button onclick="add()">Add to Cart</button></div>
+<div>🎒<p>Bag ₹799</p><button onclick="add()">Add to Cart</button></div>
+<p><button onclick="alert('Demo only. No real order placed.')">Place Order</button></p>
+<script>
+let n=0;
+function add(){ n++; document.getElementById('c').textContent=n; }
+</script>
